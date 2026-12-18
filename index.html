@@ -3,364 +3,618 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cosy Herbs – Lekkość w brzuszku | Ziołowa herbata na trawienie</title>
-  <meta name="description" content="Cosy Herbs „Lekkość w brzuszku” – naturalna mieszanka ziół wspierająca komfort trawienia. Ciepły napar na lżejszy brzuch po każdym posiłku.">
+  <title>Cosy Herbs – Lekkość w brzuszku | Ziołowa herbatka na chwilę po posiłku</title>
+  <meta name="description" content="Cosy Herbs „Lekkość w brzuszku” – herbatka z tradycyjnie używanych ziół i nasion. Ciepły, łagodny napar na spokojną chwilę po posiłku.">
+  <meta name="theme-color" content="#3a4631">
+
+  <!-- Podgląd linku (Facebook, WhatsApp, Messenger itp.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
   <meta property="og:title" content="Cosy Herbs – Lekkość w brzuszku">
-  <meta property="og:description" content="Naturalna herbata ziołowa wspierająca komfort trawienia.">
+  <meta property="og:description" content="Herbatka z tradycyjnie używanych ziół – ciepły rytuał na chwilę po posiłku.">
+  <!-- UZUPEŁNIJ: po publikacji strony wpisz PEŁNY adres obrazka, np.
+       https://twoja-domena.pl/assets/hero-box.jpg  (ścieżka względna nie działa przy udostępnianiu linku)
+       oraz odkomentuj og:url z adresem strony. -->
   <meta property="og:image" content="assets/hero-box.jpg">
-  <meta name="theme-color" content="#4f5d43">
+  <!-- <meta property="og:url" content="https://twoja-domena.pl/"> -->
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233a4631'/%3E%3Cpath d='M16 26V12M16 26c-5-1-8-5-8-10 5 0 8 4 8 10zm0 0c5-1 8-5 8-10-5 0-8 4-8 10zm0-12c-2-3-2-6 0-8 2 2 2 5 0 8z' fill='none' stroke='%23f7f2e9' stroke-width='1.6'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
   <style>
+    /* ===== Kolory i podstawowe ustawienia marki ===== */
     :root {
       --cream: #f7f2e9;
       --cream-2: #efe6d6;
+      --paper: #fffdf9;
       --sage: #4f5d43;
       --sage-dark: #3a4631;
       --herb: #8a9a5b;
+      --herb-text: #5c6b3a;   /* ciemniejsza zieleń do drobnych napisów – lepszy kontrast */
       --wood: #a9825a;
+      --wood-dark: #7a5a38;
       --text: #2f2a24;
-      --muted: #6b6257;
-      --radius: 18px;
-      --shadow: 0 10px 30px rgba(60, 45, 25, .12);
+      --muted: #5f574d;
+      --line: #e4d9c5;
+      --radius: 20px;
+      --shadow: 0 1px 2px rgba(60, 45, 25, .06), 0 12px 32px rgba(60, 45, 25, .10);
+      --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --sans: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    [hidden] { display: none !important; }
+    * { margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
     body {
-      font-family: "Nunito Sans", system-ui, sans-serif;
+      font-family: var(--sans);
       color: var(--text);
       background: var(--cream);
-      line-height: 1.6;
-      font-size: 17px;
+      line-height: 1.65;
+      font-size: 1.0625rem;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 80px; /* miejsce na przyklejony przycisk na telefonie */
+      text-rendering: optimizeLegibility;
+      padding-bottom: 84px; /* miejsce na przyklejony przycisk na telefonie */
     }
     img, video { max-width: 100%; height: auto; display: block; }
-    h1, h2, h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--sage-dark); }
-    h1 { font-size: clamp(2.4rem, 8vw, 4rem); }
-    h2 { font-size: clamp(1.9rem, 6vw, 2.8rem); margin-bottom: .6em; }
-    h3 { font-size: 1.45rem; margin-bottom: .3em; }
     a { color: inherit; }
-    .wrap { width: min(1100px, 100% - 40px); margin-inline: auto; }
-    section { padding: 64px 0; }
-    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .78rem; font-weight: 700; color: var(--herb); margin-bottom: 12px; }
-    .lead { font-size: 1.12rem; color: var(--muted); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.08; color: var(--sage-dark); letter-spacing: -.01em; text-wrap: balance; }
+    h1 { font-size: clamp(2.9rem, 11vw, 5.4rem); }
+    h1 em, h2 em { font-style: italic; color: var(--wood-dark); }
+    h2 { font-size: clamp(2.1rem, 7vw, 3.4rem); margin-bottom: .45em; }
+    h3 { font-size: 1.55rem; font-weight: 600; margin-bottom: .35em; }
+    p { text-wrap: pretty; }
 
-    /* Przyciski */
+    /* Widoczna obwódka przy nawigacji klawiaturą */
+    :focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; border-radius: 6px; }
+
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--sage-dark); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; }
+    .skip:focus { top: 12px; }
+
+    .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+    .narrow { max-width: 760px; }
+    section { padding: 72px 0; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: .76rem; font-weight: 700; color: var(--herb-text); margin-bottom: 14px; display: flex; align-items: center; gap: 12px; }
+    .eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+    .center { text-align: center; }
+    .center .eyebrow { justify-content: center; }
+    .lead { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+    .center .lead { margin-inline: auto; }
+
+    /* ===== Przyciski ===== */
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       background: var(--sage); color: #fff; text-decoration: none;
-      font-weight: 700; font-size: 1.05rem;
-      padding: 16px 30px; border-radius: 999px; border: 0; cursor: pointer;
-      box-shadow: 0 6px 18px rgba(79, 93, 67, .35);
-      transition: transform .15s ease, background .15s ease;
-      min-height: 52px;
+      font-family: var(--sans); font-weight: 700; font-size: 1rem; letter-spacing: .02em;
+      padding: 15px 30px; min-height: 52px; border-radius: 999px; border: 0; cursor: pointer;
+      box-shadow: 0 8px 20px rgba(58, 70, 49, .25);
+      transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease;
     }
-    .btn:hover { background: var(--sage-dark); transform: translateY(-2px); }
-    .btn:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
-    .btn-ghost { background: transparent; color: var(--sage-dark); box-shadow: none; border: 2px solid var(--sage); }
-    .btn-ghost:hover { background: var(--sage); color: #fff; }
+    .btn:hover { background: var(--sage-dark); transform: translateY(-2px); box-shadow: 0 12px 26px rgba(58, 70, 49, .3); }
+    .btn-ghost { background: transparent; color: var(--sage-dark); box-shadow: none; border: 1.5px solid var(--sage); }
+    .btn-ghost:hover { background: var(--sage); color: #fff; box-shadow: none; }
+    .btn-light { background: var(--cream); color: var(--sage-dark); box-shadow: none; }
+    .btn-light:hover { background: #fff; }
 
-    /* Nagłówek */
-    header {
+    /* ===== Nagłówek ===== */
+    .site-header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(247, 242, 233, .92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--cream-2);
+      background: rgba(247, 242, 233, .88); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px);
+      border-bottom: 1px solid rgba(228, 217, 197, .7);
     }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-    .logo { font-family: "Cormorant Garamond", serif; font-size: 1.6rem; font-weight: 600; color: var(--sage-dark); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+    .logo { font-family: var(--serif); font-size: 1.65rem; font-weight: 600; color: var(--sage-dark); text-decoration: none; display: inline-flex; align-items: center; gap: 8px; letter-spacing: .01em; }
     .logo svg { width: 28px; height: 28px; }
-    header .btn { padding: 10px 20px; min-height: 42px; font-size: .95rem; }
+    .nav { display: none; gap: 30px; list-style: none; font-size: .95rem; font-weight: 600; }
+    .nav a { text-decoration: none; color: var(--muted); padding: 6px 0; border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
+    .nav a:hover { color: var(--sage-dark); border-color: var(--wood); }
+    .site-header .btn { padding: 10px 20px; min-height: 44px; font-size: .92rem; }
 
-    /* Hero */
-    .hero { padding: 40px 0 56px; }
-    .hero .wrap { display: grid; gap: 32px; align-items: center; }
-    .hero-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-    .hero-img img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: 30% 50%; }
-    .hero p.lead { margin: 16px 0 28px; }
+    /* ===== Hero ===== */
+    .hero { padding: 36px 0 64px; overflow: hidden; }
+    .hero .wrap { display: grid; gap: 36px; align-items: center; }
+    .hero .lead { margin: 20px 0 28px; font-size: 1.1rem; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .trust { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; font-size: .92rem; color: var(--muted); list-style: none; }
-    .trust li::before { content: "✓ "; color: var(--herb); font-weight: 700; }
+    .hero-media { position: relative; }
+    .hero-img { border-radius: 28px; overflow: hidden; box-shadow: var(--shadow); background: var(--cream-2); }
+    .hero-img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 58% 50%; }
+    .hero-badge {
+      position: absolute; left: 16px; bottom: -18px;
+      background: var(--paper); border-radius: 16px; padding: 12px 18px; box-shadow: var(--shadow);
+      font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--sage-dark);
+    }
+    .trust { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 30px; font-size: .92rem; color: var(--muted); list-style: none; }
+    .trust li { display: inline-flex; align-items: center; gap: 8px; }
+    .trust svg { width: 18px; height: 18px; color: var(--herb-text); flex: none; }
 
-    /* Problem */
-    .problem { background: #fff; }
-    .problem-grid { display: grid; gap: 14px; margin-top: 24px; }
-    .chip { background: var(--cream); border-radius: 14px; padding: 16px 18px; display: flex; gap: 14px; align-items: center; font-weight: 600; }
-    .chip span { font-size: 1.6rem; }
+    /* ===== Chwile (dla kogo) ===== */
+    .moments { background: var(--paper); }
+    .moments-grid { display: grid; gap: 12px; margin-top: 32px; list-style: none; }
+    .moment { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; font-weight: 600; background: var(--cream); }
+    .moment svg { width: 26px; height: 26px; color: var(--wood-dark); flex: none; }
 
-    /* Korzyści */
-    .benefits-grid { display: grid; gap: 18px; margin-top: 28px; }
-    .card { background: #fff; border-radius: var(--radius); padding: 26px; box-shadow: var(--shadow); }
-    .card .ico { width: 52px; height: 52px; border-radius: 50%; background: var(--cream-2); display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 12px; }
+    /* ===== Karty zalet ===== */
+    .cards { display: grid; gap: 18px; margin-top: 36px; }
+    .card { background: var(--paper); border-radius: var(--radius); padding: 30px 28px; box-shadow: var(--shadow); }
+    .card .ico { width: 54px; height: 54px; border-radius: 50%; background: var(--cream-2); color: var(--sage); display: grid; place-items: center; margin-bottom: 18px; }
+    .card .ico svg { width: 26px; height: 26px; }
     .card p { color: var(--muted); }
 
-    /* Wideo */
+    /* ===== Wideo ===== */
     .video-section { background: var(--sage-dark); color: var(--cream); }
     .video-section h2 { color: var(--cream); }
-    .video-section .lead { color: #d9d2c3; }
-    .video-section .wrap { display: grid; gap: 28px; align-items: center; }
-    .video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 14px 40px rgba(0,0,0,.35); }
-    .video-box video { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .video-section .eyebrow { color: #c5cf9c; }
+    .video-section .lead { color: #e2dccf; }
+    .video-section .wrap { display: grid; gap: 36px; align-items: center; }
+    .video-box { border-radius: var(--radius); overflow: hidden; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); background: #2b3424; }
+    .video-box video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
-    /* Jak parzyć */
-    .steps { display: grid; gap: 18px; margin-top: 28px; counter-reset: step; }
-    .step { background: #fff; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
-    .step img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
-    .step div { padding: 20px 22px 24px; }
-    .step h3::before { counter-increment: step; content: counter(step) ". "; color: var(--herb); }
+    /* ===== Skład ===== */
+    .ingredients { background: var(--paper); }
+    .ingredients .wrap { display: grid; gap: 32px; align-items: center; }
+    .ingredients-box { border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; background: var(--cream); }
+    .ingredients-box h3 { font-size: 1.35rem; }
+    .ingredients-list { list-style: none; margin-top: 10px; }
+    .ingredients-list li { padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .ingredients-list li:last-child { border-bottom: 0; }
+    .note { font-size: .92rem; color: var(--muted); margin-top: 14px; }
+
+    /* ===== Jak parzyć ===== */
+    .steps { display: grid; gap: 22px; margin-top: 36px; counter-reset: step; list-style: none; }
+    .step { background: var(--paper); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .step img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .step-body { padding: 22px 24px 28px; }
+    .step h3 { display: flex; align-items: baseline; gap: 12px; }
+    .step h3::before {
+      counter-increment: step; content: counter(step);
+      font-family: var(--serif); font-style: italic; font-size: 2rem; color: var(--wood-dark); line-height: 1;
+    }
     .step p { color: var(--muted); }
 
-    /* CTA */
-    .cta { text-align: center; background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%); }
-    .cta-box { background: #fff; border-radius: 24px; box-shadow: var(--shadow); padding: 36px 22px; max-width: 640px; margin: 0 auto; }
-    .cta-box img { width: 100%; border-radius: 14px; margin-bottom: 22px; aspect-ratio: 16/9; object-fit: cover; }
-    .cta-box .lead { margin: 6px 0 24px; }
-    .cta-box .btn { width: 100%; max-width: 380px; font-size: 1.15rem; }
-    .small { font-size: .85rem; color: var(--muted); margin-top: 14px; }
+    /* ===== Opinie (ukryte, dopóki nie dodasz prawdziwych) ===== */
+    .reviews-grid { display: grid; gap: 18px; margin-top: 32px; }
+    .review { background: var(--paper); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow); }
+    .review blockquote { font-family: var(--serif); font-size: 1.35rem; line-height: 1.35; color: var(--sage-dark); }
+    .review figcaption { margin-top: 14px; font-size: .92rem; color: var(--muted); font-weight: 600; }
 
-    /* FAQ */
-    details { background: #fff; border-radius: 14px; padding: 18px 20px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(60,45,25,.06); }
-    summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--herb); }
-    details[open] summary::after { content: "–"; }
-    details p { margin-top: 10px; color: var(--muted); }
+    /* ===== Zakup ===== */
+    .buy { background: linear-gradient(180deg, var(--cream) 0%, var(--cream-2) 100%); }
+    .product {
+      display: grid; background: var(--paper); border-radius: 28px; box-shadow: var(--shadow); overflow: hidden;
+      max-width: 1000px; margin: 36px auto 0;
+    }
+    .product-img img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 55% 50%; }
+    .product-info { padding: 30px 24px 34px; }
+    .product-info h3 { font-size: 2rem; margin-bottom: 4px; }
+    .product-sub { color: var(--muted); }
+    .price { font-family: var(--serif); font-size: 2.2rem; font-weight: 600; color: var(--sage-dark); margin: 20px 0 6px; line-height: 1; }
+    .facts { list-style: none; margin: 18px 0 26px; border-top: 1px solid var(--line); }
+    .facts li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: .98rem; }
+    .facts li span:first-child { color: var(--muted); }
+    .facts li span:last-child { font-weight: 600; text-align: right; }
+    .product-info .btn { width: 100%; font-size: 1.08rem; }
+    .soon {
+      border-radius: 16px; padding: 18px 20px; background: var(--cream); border: 1px solid var(--line);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .soon svg { width: 26px; height: 26px; color: var(--sage); flex: none; margin-top: 2px; }
+    .soon strong { display: block; font-family: var(--serif); font-size: 1.35rem; font-weight: 600; color: var(--sage-dark); line-height: 1.2; }
+    .soon p { color: var(--muted); font-size: .95rem; margin-top: 4px; }
+    .small { font-size: .86rem; color: var(--muted); margin-top: 14px; }
 
-    footer { background: var(--sage-dark); color: #d9d2c3; text-align: center; padding: 36px 0 28px; font-size: .9rem; }
-    footer .logo { color: var(--cream); justify-content: center; margin-bottom: 8px; }
-    footer p + p { margin-top: 8px; }
+    /* ===== FAQ ===== */
+    .faq details { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 0 22px; margin-bottom: 12px; }
+    .faq summary { font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 20px 0; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 1.5rem; font-weight: 400; line-height: 1; color: var(--herb-text); transition: transform .2s; }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { padding-bottom: 20px; color: var(--muted); }
 
-    /* Przyklejony przycisk zakupu (telefon) */
+    /* ===== Stopka ===== */
+    footer { background: var(--sage-dark); color: #ddd6c7; padding: 56px 0 36px; font-size: .92rem; }
+    footer .logo { color: var(--cream); margin-bottom: 10px; }
+    .footer-grid { display: grid; gap: 28px; }
+    footer h4 { font-family: var(--sans); font-size: .76rem; letter-spacing: .2em; text-transform: uppercase; color: #c5cf9c; margin-bottom: 10px; }
+    footer ul { list-style: none; }
+    footer li + li { margin-top: 6px; }
+    footer a { color: var(--cream); text-underline-offset: 3px; }
+    footer a:hover { color: #fff; }
+    .disclaimer { border-top: 1px solid rgba(255, 255, 255, .15); margin-top: 36px; padding-top: 22px; font-size: .85rem; }
+    .disclaimer p + p { margin-top: 6px; }
+
+    /* ===== Przyklejony przycisk zakupu (telefon) ===== */
     .sticky-buy {
       position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
       padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
-      background: rgba(247, 242, 233, .96); backdrop-filter: blur(8px);
-      border-top: 1px solid var(--cream-2);
-      transform: translateY(110%); transition: transform .25s ease;
+      background: rgba(247, 242, 233, .95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      transform: translateY(110%); transition: transform .3s ease;
     }
     .sticky-buy.show { transform: translateY(0); }
     .sticky-buy .btn { width: 100%; }
 
-    /* Animacja wejścia */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
-    .reveal.in { opacity: 1; transform: none; }
+    /* ===== Delikatna animacja wejścia ===== */
+    .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s ease, transform .7s ease; }
+    .js .reveal.in { opacity: 1; transform: none; }
     @media (prefers-reduced-motion: reduce) {
-      .reveal { opacity: 1; transform: none; transition: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
       html { scroll-behavior: auto; }
+      .btn, .sticky-buy { transition: none; }
     }
 
-    /* Tablet / desktop */
-    @media (min-width: 760px) {
+    /* ===== Tablet ===== */
+    @media (min-width: 640px) {
+      .moments-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ===== Komputer ===== */
+    @media (min-width: 900px) {
       body { padding-bottom: 0; }
-      section { padding: 96px 0; }
-      .hero { padding: 64px 0 88px; }
-      .hero .wrap { grid-template-columns: 1fr 1.1fr; gap: 56px; }
-      .hero-text { order: -1; }
-      .problem-grid { grid-template-columns: repeat(2, 1fr); }
-      .benefits-grid { grid-template-columns: repeat(3, 1fr); }
-      .video-section .wrap { grid-template-columns: 1.2fr 1fr; gap: 56px; }
-      .steps { grid-template-columns: repeat(3, 1fr); }
-      .cta-box { padding: 48px 44px; }
+      section { padding: 120px 0; }
+      .nav { display: flex; }
+      .hero { padding: 72px 0 120px; }
+      .hero .wrap { grid-template-columns: 1fr 1fr; gap: 72px; }
+      .hero .lead { font-size: 1.2rem; margin: 24px 0 34px; }
+      .hero-img img { aspect-ratio: 4 / 5; object-position: 54% 50%; }
+      .hero-badge { left: -28px; bottom: 48px; }
+      .cards { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .video-section .wrap { grid-template-columns: 1.25fr 1fr; gap: 72px; }
+      .ingredients .wrap { grid-template-columns: 1fr 1fr; gap: 72px; }
+      .ingredients-box { padding: 36px; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .reviews-grid { grid-template-columns: repeat(3, 1fr); }
+      .product { grid-template-columns: 1fr 1fr; }
+      .product-img img { aspect-ratio: auto; min-height: 100%; }
+      .product-info { padding: 48px 48px 52px; }
+      .footer-grid { grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
       .sticky-buy { display: none; }
     }
   </style>
 </head>
 <body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
 
-  <header>
+  <!-- ===== NAGŁÓWEK ===== -->
+  <header class="site-header">
     <div class="wrap">
-      <a href="#" class="logo" aria-label="Cosy Herbs – strona główna">
+      <a href="#" class="logo" aria-label="Cosy Herbs – początek strony">
         <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M16 26c0-7 0-12 0-16M16 26c-5-1-9-5-9-11 5 0 9 4 9 11zM16 26c5-1 9-5 9-11-5 0-9 4-9 11zM16 14c-2-3-2-6 0-9 2 3 2 6 0 9z"/>
         </svg>
         Cosy Herbs
       </a>
+      <nav aria-label="Menu">
+        <ul class="nav">
+          <li><a href="#rytual">Rytuał</a></li>
+          <li><a href="#sklad">Skład</a></li>
+          <li><a href="#parzenie">Parzenie</a></li>
+          <li><a href="#pytania">Pytania</a></li>
+        </ul>
+      </nav>
       <a href="#kup" class="btn js-buy">Kup teraz</a>
     </div>
   </header>
 
-  <main>
-    <!-- HERO -->
+  <main id="tresc">
+    <!-- ===== HERO (pierwszy ekran) ===== -->
     <section class="hero">
       <div class="wrap">
-        <div class="hero-img">
-          <img src="assets/hero-box.jpg" alt="Opakowanie herbaty Cosy Herbs Lekkość w brzuszku z saszetką i ziołami na drewnianym stole" width="1280" height="720" fetchpriority="high">
-        </div>
         <div class="hero-text">
-          <p class="eyebrow">Ziołowa herbata na trawienie</p>
-          <h1>Lekkość w&nbsp;brzuszku</h1>
-          <p class="lead">Ciepły, aromatyczny napar z&nbsp;tradycyjnych ziół, który pomaga poczuć się lekko i&nbsp;komfortowo po posiłku. Bez ciężkości, bez wzdęć&nbsp;– tylko spokój i&nbsp;przytulna chwila dla siebie.</p>
+          <p class="eyebrow">Herbatka ziołowa w saszetkach</p>
+          <h1>Lekkość <em>w&nbsp;brzuszku</em></h1>
+          <p class="lead">Ciepły, aromatyczny napar z&nbsp;tradycyjnie używanych ziół i&nbsp;nasion. Twój spokojny rytuał po posiłku&nbsp;– chwila, żeby zwolnić i&nbsp;poczuć się komfortowo.</p>
           <div class="hero-actions">
-            <a href="#kup" class="btn js-buy">Zamów swoją herbatę →</a>
-            <a href="#jak-dziala" class="btn btn-ghost">Dowiedz się więcej</a>
+            <a href="#kup" class="btn js-buy">Zobacz produkt</a>
+            <a href="#parzenie" class="btn btn-ghost">Jak parzyć?</a>
           </div>
+          <!-- Hasła poniżej są ogólne. Hasła typu „100% naturalne” czy „bez dodatków”
+               dodawaj tylko, jeśli potwierdza je etykieta / dokumentacja produktu. -->
           <ul class="trust">
-            <li>100% naturalne zioła</li>
-            <li>Bez sztucznych dodatków</li>
-            <li>Wygodne saszetki</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mieszanka ziół i&nbsp;nasion</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Wygodne saszetki</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Na co dzień i&nbsp;wieczorem</li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <!-- PROBLEM -->
-    <section class="problem" id="jak-dziala">
-      <div class="wrap reveal">
-        <p class="eyebrow">Czy to znasz?</p>
-        <h2>Brzuch nie zawsze jest Twoim przyjacielem</h2>
-        <p class="lead">Szybkie jedzenie, stres, obfity obiad czy późna kolacja&nbsp;– i&nbsp;nagle zamiast przyjemności pojawia się dyskomfort.</p>
-        <div class="problem-grid">
-          <div class="chip"><span>🎈</span> Uczucie wzdęcia i&nbsp;„balonika”</div>
-          <div class="chip"><span>🪨</span> Ciężkość po jedzeniu</div>
-          <div class="chip"><span>🌀</span> Niespokojny, „burczący” brzuch</div>
-          <div class="chip"><span>😮‍💨</span> Brak lekkości w&nbsp;ciągu dnia</div>
+        <div class="hero-media">
+          <div class="hero-img">
+            <img src="assets/hero-box.jpg" alt="Opakowanie herbatki Cosy Herbs „Lekkość w brzuszku” z saszetką, obok rozsypane nasiona na drewnianym stole" width="1280" height="720" fetchpriority="high">
+          </div>
+          <p class="hero-badge" aria-hidden="true">ciepły rytuał po posiłku</p>
         </div>
       </div>
     </section>
 
-    <!-- KORZYŚCI -->
+    <!-- ===== CHWILE – dla kogo jest herbatka ===== -->
+    <section class="moments" id="rytual">
+      <div class="wrap reveal">
+        <p class="eyebrow">Znasz te chwile?</p>
+        <h2>Po jedzeniu chcesz po&nbsp;prostu <em>zwolnić</em></h2>
+        <p class="lead">Rodzinny obiad, późna kolacja albo posiłek zjedzony w&nbsp;biegu. Czasem najlepsze, co można wtedy zrobić, to usiąść z&nbsp;kubkiem czegoś ciepłego.</p>
+        <ul class="moments-grid">
+          <li class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 13h16M6 13a6 6 0 0012 0M12 4v3M8 5l1 2M16 5l-1 2"/></svg>Po obfitym, rodzinnym obiedzie</li>
+          <li class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>Gdy kolacja wypadła później niż zwykle</li>
+          <li class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>Po posiłku zjedzonym w&nbsp;pośpiechu</li>
+          <li class="moment"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5v-4zM16 11h1.5a2.5 2.5 0 010 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg>Gdy chcesz wieczorem chwili dla siebie</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== DLACZEGO COSY HERBS ===== -->
     <section>
       <div class="wrap reveal">
-        <p class="eyebrow">Dlaczego Cosy Herbs?</p>
-        <h2>Natura, która koi od środka</h2>
-        <p class="lead">„Lekkość w&nbsp;brzuszku” to starannie skomponowana mieszanka ziół i&nbsp;nasion od pokoleń stosowanych w&nbsp;domowych naparach na trawienie.</p>
-        <div class="benefits-grid">
+        <div class="center">
+          <p class="eyebrow">Dlaczego Cosy Herbs?</p>
+          <h2>Ziołowy rytuał <em>na co dzień</em></h2>
+          <p class="lead">„Lekkość w&nbsp;brzuszku” to mieszanka ziół i&nbsp;nasion, które od pokoleń trafiają do domowych naparów pitych po posiłku.</p>
+        </div>
+        <div class="cards">
           <article class="card">
-            <div class="ico">🌿</div>
-            <h3>Wspiera trawienie</h3>
-            <p>Zioła w&nbsp;mieszance tradycyjnie wspomagają prawidłowe trawienie i&nbsp;pomagają złagodzić uczucie pełności.</p>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg></div>
+            <h3>Tradycja ziół</h3>
+            <p>Składniki, po które sięgano w&nbsp;domowych kuchniach od lat&nbsp;– zamknięte w&nbsp;wygodnej saszetce.</p>
           </article>
           <article class="card">
-            <div class="ico">☕</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 10h11v4a5 5 0 01-5 5h-1a5 5 0 01-5-5v-4zM16 11h1.5a2.5 2.5 0 010 5H16M9 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4"/></svg></div>
             <h3>Łagodny smak</h3>
-            <p>Delikatnie korzenny, lekko słodkawy aromat&nbsp;– pyszny także bez cukru. Idealny po posiłku i&nbsp;wieczorem.</p>
+            <p>Delikatnie korzenny, lekko słodkawy aromat&nbsp;– przyjemny także bez cukru.</p>
           </article>
           <article class="card">
-            <div class="ico">🤍</div>
+            <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></div>
             <h3>Chwila dla siebie</h3>
-            <p>Ciepły kubek naparu to mały rytuał spokoju, który pozwala zwolnić i&nbsp;zadbać o&nbsp;siebie.</p>
+            <p>Ciepły kubek naparu to mały rytuał spokoju&nbsp;– moment, by odetchnąć i&nbsp;zadbać o&nbsp;siebie.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- WIDEO -->
+    <!-- ===== WIDEO ===== -->
     <section class="video-section">
       <div class="wrap reveal">
         <div class="video-box">
-          <video src="assets/video.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Film: przygotowanie herbaty Cosy Herbs"></video>
+          <video id="film" src="assets/video.mp4" poster="assets/poster.jpg" muted loop playsinline preload="metadata" aria-label="Film: przygotowanie naparu Cosy Herbs"></video>
         </div>
         <div>
-          <p class="eyebrow" style="color:#b9c48f">Zobacz sam</p>
+          <p class="eyebrow">Zobacz z&nbsp;bliska</p>
           <h2>Prawdziwe zioła, prawdziwy napar</h2>
-          <p class="lead">W&nbsp;każdej saszetce znajdziesz całe, aromatyczne nasiona i&nbsp;zioła&nbsp;– takie same, jakie nasze babcie parzyły w&nbsp;domowej kuchni.</p>
-          <p style="margin-top:24px"><a href="#kup" class="btn js-buy" style="background:var(--cream);color:var(--sage-dark)">Chcę spróbować</a></p>
+          <p class="lead">Całe, aromatyczne nasiona i&nbsp;zioła&nbsp;– takie, jakie od lat parzy się w&nbsp;domowych kuchniach.</p>
+          <p style="margin-top:28px"><a href="#kup" class="btn btn-light js-buy">Chcę spróbować</a></p>
         </div>
       </div>
     </section>
 
-    <!-- JAK PARZYĆ -->
-    <section>
+    <!-- ===== SKŁAD =====
+         UZUPEŁNIJ: wpisz skład dokładnie tak, jak jest na etykiecie (nazwy ziół i ich udział %).
+         Napis na zdjęciach opakowania jest nieczytelny, dlatego skład nie został wpisany.
+         Po wpisaniu usuń akapit z klasą „js-sklad-wkrotce”. -->
+    <section class="ingredients" id="sklad">
       <div class="wrap reveal">
-        <p class="eyebrow">Proste jak 1-2-3</p>
-        <h2>Jak przygotować?</h2>
-        <div class="steps">
-          <div class="step">
-            <img src="assets/brew.jpg" alt="Nasiona ziół w garnku z wodą" loading="lazy" width="1280" height="720">
-            <div><h3>Zalej</h3><p>Saszetkę zalej szklanką gorącej wody (ok.&nbsp;95&nbsp;°C).</p></div>
-          </div>
-          <div class="step">
-            <img src="assets/pour.jpg" alt="Cedzenie naparu przez sitko do kubka" loading="lazy" width="1280" height="720">
-            <div><h3>Odczekaj</h3><p>Parz pod przykryciem 7–10 minut, aby zioła oddały pełnię aromatu.</p></div>
-          </div>
-          <div class="step">
-            <img src="assets/cup.jpg" alt="Parujący kubek herbaty obok opakowania Cosy Herbs" loading="lazy" width="1280" height="720">
-            <div><h3>Delektuj się</h3><p>Pij 1–3 razy dziennie, najlepiej po posiłku. Poczuj lekkość!</p></div>
-          </div>
+        <div>
+          <p class="eyebrow">Co jest w&nbsp;środku?</p>
+          <h2>Skład</h2>
+          <p class="lead">Wierzymy, że dobrze wiedzieć, co się pije. Poniżej znajdziesz pełny skład mieszanki.</p>
+        </div>
+        <div class="ingredients-box">
+          <h3>Lekkość w&nbsp;brzuszku&nbsp;– herbatka ziołowa</h3>
+          <ul class="ingredients-list">
+            <!-- UZUPEŁNIJ: jeden składnik w jednej linii, np. <li>Nazwa zioła (xx%)</li> -->
+          </ul>
+          <p class="js-sklad-wkrotce">Pełny skład opublikujemy tu wkrótce. Znajdziesz go również na opakowaniu.</p>
+          <p class="note">Przed spożyciem zapoznaj się z&nbsp;informacjami na opakowaniu.</p>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="cta" id="kup">
+    <!-- ===== JAK PARZYĆ =====
+         UZUPEŁNIJ / SPRAWDŹ: czas parzenia, temperatura i porcja dzienna muszą zgadzać się z etykietą. -->
+    <section id="parzenie">
       <div class="wrap reveal">
-        <div class="cta-box">
-          <img src="assets/cup.jpg" alt="Herbata Cosy Herbs Lekkość w brzuszku" loading="lazy" width="1280" height="720">
-          <p class="eyebrow">Zadbaj o swój brzuch już dziś</p>
-          <h2>Poczuj lekkość z&nbsp;Cosy Herbs</h2>
-          <p class="lead">Zamów „Lekkość w&nbsp;brzuszku” i&nbsp;zrób sobie przyjemność, na którą Twój brzuch czekał.</p>
-          <a href="#" class="btn js-buy" id="buy-main">Kup teraz →</a>
-          <p class="small">Bezpieczne zamówienie · Szybka wysyłka</p>
+        <div class="center">
+          <p class="eyebrow">Proste jak 1-2-3</p>
+          <h2>Jak przygotować napar?</h2>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <img src="assets/brew.jpg" alt="Zbliżenie: nasiona i suszone zioła zalane gorącą wodą" loading="lazy" width="1280" height="720">
+            <div class="step-body"><h3>Zalej</h3><p>Saszetkę zalej szklanką gorącej wody (ok.&nbsp;95&nbsp;°C). Zioła i&nbsp;nasiona zaczną oddawać aromat.</p></div>
+          </li>
+          <li class="step">
+            <img src="assets/pour.jpg" alt="Gotowy napar przelewany przez sitko do kubka" loading="lazy" width="1280" height="720">
+            <div class="step-body"><h3>Odczekaj</h3><p>Parz pod przykryciem 7–10 minut. Potem wyjmij saszetkę albo przelej napar do kubka.</p></div>
+          </li>
+          <li class="step">
+            <img src="assets/cup.jpg" alt="Parujący kubek naparu obok opakowania Cosy Herbs" loading="lazy" width="1280" height="720">
+            <div class="step-body"><h3>Delektuj się</h3><p>Pij 1–3 razy dziennie, najlepiej po posiłku. Usiądź wygodnie i&nbsp;daj sobie chwilę.</p></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== OPINIE KLIENTÓW =====
+         Sekcja jest UKRYTA, dopóki nie ma w niej żadnej opinii – pokaże się sama.
+         UZUPEŁNIJ: wstaw tylko PRAWDZIWE opinie (za zgodą klienta). Nie dopisuj gwiazdek ani opinii wymyślonych.
+         Wzór jednej opinii (skopiuj do środka <div class="reviews-grid"> i usuń znaki komentarza):
+
+         <figure class="review">
+           <blockquote>„Treść opinii klienta.”</blockquote>
+           <figcaption>Imię, miasto</figcaption>
+         </figure>
+    -->
+    <section id="opinie" hidden>
+      <div class="wrap reveal">
+        <div class="center">
+          <p class="eyebrow">Opinie</p>
+          <h2>Co mówią nasi klienci</h2>
+        </div>
+        <div class="reviews-grid">
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
-    <section>
-      <div class="wrap reveal" style="max-width:760px">
-        <p class="eyebrow">Pytania</p>
-        <h2>Najczęściej zadawane pytania</h2>
-        <details>
-          <summary>Kiedy najlepiej pić herbatę?</summary>
-          <p>Najlepiej po posiłku, gdy pojawia się uczucie ciężkości, lub wieczorem jako spokojny rytuał na zakończenie dnia.</p>
-        </details>
-        <details>
-          <summary>Czy herbata zawiera kofeinę?</summary>
-          <p>Nie. To napar wyłącznie ziołowy, bez kofeiny&nbsp;– możesz go pić także wieczorem.</p>
-        </details>
-        <details>
-          <summary>Czy mogę słodzić?</summary>
-          <p>Oczywiście, choć napar ma naturalnie łagodny, lekko słodkawy smak. Polecamy spróbować bez dodatków albo z&nbsp;odrobiną miodu.</p>
-        </details>
-        <details>
-          <summary>Czy każdy może ją pić?</summary>
-          <p>Kobiety w&nbsp;ciąży, karmiące oraz osoby przyjmujące leki lub z&nbsp;chorobami przewlekłymi powinny przed spożyciem skonsultować się z&nbsp;lekarzem. Szczegóły znajdziesz na opakowaniu.</p>
-        </details>
-        <p style="text-align:center;margin-top:32px"><a href="#kup" class="btn js-buy">Zamawiam</a></p>
+    <!-- ===== ZAKUP ===== -->
+    <section class="buy" id="kup">
+      <div class="wrap reveal">
+        <div class="center">
+          <p class="eyebrow">Twój nowy rytuał</p>
+          <h2>Zamów <em>„Lekkość w&nbsp;brzuszku”</em></h2>
+        </div>
+
+        <div class="product">
+          <div class="product-img">
+            <img src="assets/poster.jpg" alt="Opakowanie Cosy Herbs „Lekkość w brzuszku” z pojedynczą saszetką" loading="lazy" width="960" height="540">
+          </div>
+          <div class="product-info">
+            <h3>Lekkość w&nbsp;brzuszku</h3>
+            <p class="product-sub">Herbatka ziołowa w&nbsp;saszetkach</p>
+
+            <!-- UZUPEŁNIJ: cena, np. 29,90&nbsp;zł -->
+            <p class="price">Cena wkrótce</p>
+
+            <ul class="facts">
+              <!-- UZUPEŁNIJ: liczba saszetek i gramatura, np. „20 saszetek × 2 g (40 g)” -->
+              <li><span>Zawartość opakowania</span><span>informacja wkrótce</span></li>
+              <li><span>Forma</span><span>saszetki do zaparzania</span></li>
+              <li><span>Skład</span><span><a href="#sklad">zobacz skład</a></span></li>
+            </ul>
+
+            <!-- Przycisk zakupu – pokazuje się sam, gdy w skrypcie na dole ustawisz BUY_URL -->
+            <a href="#" class="btn" id="buy-main" hidden>Kup teraz</a>
+
+            <!-- Komunikat widoczny, dopóki sklep nie działa (BUY_URL pusty) -->
+            <div class="soon" id="buy-soon" role="status">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></svg>
+              <div>
+                <strong>Sklep ruszy wkrótce</strong>
+                <p>Właśnie przygotowujemy zamówienia. Zajrzyj tu niedługo&nbsp;– „Lekkość w&nbsp;brzuszku” już na Ciebie czeka.</p>
+              </div>
+            </div>
+
+            <p class="small">Warunki zamówienia, dostawy i&nbsp;zwrotów opisuje <a href="#">Regulamin</a>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PYTANIA (FAQ) ===== -->
+    <section class="faq" id="pytania">
+      <div class="wrap narrow reveal">
+        <div class="center">
+          <p class="eyebrow">Pytania</p>
+          <h2>Najczęściej zadawane pytania</h2>
+        </div>
+        <div style="margin-top:32px">
+          <details>
+            <summary>Kiedy najlepiej pić herbatkę?</summary>
+            <p>Najczęściej po posiłku albo wieczorem, jako spokojny rytuał na zakończenie dnia.</p>
+          </details>
+          <!-- SPRAWDŹ: odpowiedź o kofeinie musi zgadzać się ze składem na etykiecie -->
+          <details>
+            <summary>Czy herbatka zawiera kofeinę?</summary>
+            <p>Nie. To napar wyłącznie ziołowy, bez kofeiny&nbsp;– możesz go pić także wieczorem.</p>
+          </details>
+          <details>
+            <summary>Czy mogę słodzić?</summary>
+            <p>Oczywiście, choć napar ma łagodny, lekko słodkawy smak. Warto spróbować go bez dodatków albo z&nbsp;odrobiną miodu.</p>
+          </details>
+          <details>
+            <summary>Czy każdy może ją pić?</summary>
+            <p>Kobiety w&nbsp;ciąży, karmiące oraz osoby przyjmujące leki lub z&nbsp;chorobami przewlekłymi powinny przed spożyciem skonsultować się z&nbsp;lekarzem. Szczegóły znajdziesz na opakowaniu.</p>
+          </details>
+          <details>
+            <summary>Gdzie znajdę skład?</summary>
+            <p>Pełny skład znajduje się na opakowaniu oraz w&nbsp;sekcji <a href="#sklad">Skład</a> na tej stronie.</p>
+          </details>
+        </div>
+        <p class="center" style="margin-top:40px"><a href="#kup" class="btn js-buy">Przejdź do zamówienia</a></p>
       </div>
     </section>
   </main>
 
+  <!-- ===== STOPKA ===== -->
   <footer>
     <div class="wrap">
-      <div class="logo">Cosy Herbs</div>
-      <p>Naturalne mieszanki ziołowe do codziennego rytuału.</p>
-      <p>Produkt nie jest lekiem i&nbsp;nie zastępuje zróżnicowanej diety oraz zdrowego stylu życia.</p>
-      <p>© <span id="year"></span> Cosy Herbs</p>
+      <div class="footer-grid">
+        <div>
+          <div class="logo">Cosy Herbs</div>
+          <p>Ziołowe mieszanki do codziennego rytuału.</p>
+        </div>
+        <div>
+          <h4>Sprzedawca</h4>
+          <!-- UZUPEŁNIJ: nazwa firmy, adres, NIP (i REGON/KRS, jeśli dotyczy).
+               Na razie widoczny jest neutralny tekst. -->
+          <ul>
+            <li>Dane sprzedawcy: wkrótce</li>
+            <!-- UZUPEŁNIJ: e-mail i telefon kontaktowy, np.
+                 <li><a href="mailto:kontakt@twoja-domena.pl">kontakt@twoja-domena.pl</a></li>
+                 <li><a href="tel:+48000000000">+48 000 000 000</a></li> -->
+            <li>Kontakt: wkrótce</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Informacje</h4>
+          <ul>
+            <!-- UZUPEŁNIJ: wpisz adresy dokumentów zamiast „#” -->
+            <li><a href="#">Regulamin</a></li>
+            <li><a href="#">Polityka prywatności</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="disclaimer">
+        <p>Produkt nie jest lekiem i&nbsp;nie zastępuje zróżnicowanej diety oraz zdrowego stylu życia.</p>
+        <p>© <span id="year">2026</span> Cosy Herbs</p>
+      </div>
     </div>
   </footer>
 
   <!-- Przyklejony przycisk na telefonie -->
   <div class="sticky-buy" id="sticky-buy">
-    <a href="#kup" class="btn js-buy">Kup „Lekkość w brzuszku” →</a>
+    <a href="#kup" class="btn js-buy">Kup „Lekkość w&nbsp;brzuszku”</a>
   </div>
 
   <script>
     /* ===========================================================
        KONFIGURACJA ZAKUPU
-       Wklej tutaj link do wtyczki / sklepu, który obsługuje zakup.
-       Wszystkie przyciski „Kup” przekierują pod ten adres.
-       Zostaw pusty (''), aby przyciski przewijały do sekcji zakupu.
+       UZUPEŁNIJ: wklej tu link do sklepu / płatności (w apostrofach).
+       Gdy jest pusty (''), klient zobaczy w sekcji zakupu
+       komunikat „Sklep ruszy wkrótce”, a przyciski przewiną stronę do tej sekcji.
        =========================================================== */
     const BUY_URL = '';
     const OPEN_IN_NEW_TAB = false;
 
+    document.documentElement.classList.add('js');
+
+    var buyMain = document.getElementById('buy-main');
+    var buySoon = document.getElementById('buy-soon');
     if (BUY_URL) {
-      document.querySelectorAll('.js-buy').forEach(function (a) {
+      // Sklep działa: pokaż przycisk, schowaj komunikat, wszystkie „Kup” prowadzą do sklepu
+      buyMain.hidden = false;
+      buySoon.hidden = true;
+      document.querySelectorAll('.js-buy, #buy-main').forEach(function (a) {
         a.href = BUY_URL;
         if (OPEN_IN_NEW_TAB) { a.target = '_blank'; a.rel = 'noopener'; }
       });
-    } else {
-      document.getElementById('buy-main').addEventListener('click', function (e) {
-        e.preventDefault();
-        alert('Link do zakupu nie został jeszcze ustawiony (BUY_URL w index.html).');
-      });
+    }
+
+    // Opinie: sekcja pokazuje się dopiero, gdy dodasz choć jedną opinię
+    var opinie = document.getElementById('opinie');
+    if (opinie.querySelector('.review')) opinie.hidden = false;
+
+    // Skład: gdy dodasz składniki, napis „wkrótce” sam zniknie
+    if (document.querySelector('.ingredients-list li')) {
+      var wk = document.querySelector('.js-sklad-wkrotce');
+      if (wk) wk.hidden = true;
     }
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Pokazuj przyklejony przycisk po przewinięciu poza hero, ukryj przy sekcji zakupu
+    // Film: odtwarzaj automatycznie, chyba że ktoś wyłączył animacje w systemie
+    var film = document.getElementById('film');
+    var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm) { film.controls = true; } else { film.autoplay = true; film.play && film.play().catch(function () { film.controls = true; }); }
+
+    // Przyklejony przycisk: pokaż po przewinięciu hero, schowaj przy sekcji zakupu
     var sticky = document.getElementById('sticky-buy');
     var hero = document.querySelector('.hero');
     var buy = document.getElementById('kup');
@@ -372,7 +626,7 @@
 
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.08 });
       document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
     } else {
       document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
